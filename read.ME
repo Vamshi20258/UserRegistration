@@ -1,0 +1,32 @@
+POST : http://localhost:8081/api/auth/register
+{
+"name":"Vamshi",
+"email":"vamshi@gmail.com",
+"phone":"9876543210",
+"userType":"CONSUMER"
+}
+
+{
+"name":"Driver1",
+"email":"driver@gmail.com",
+"phone":"9999999999",
+"userType":"DRIVER"
+}
+GET: http://localhost:8081/api/auth/check-user?email=vamshi@gmail.com
+
+POST : http://localhost:8081/api/kyc/submit
+
+{
+"userId":1,
+"aadhaar":"123456789012",
+"pan":"ABCDE1234F",
+"licenseNumber":"DL12345678"
+}
+
+GET: http://localhost:8081/api/kyc/status/1
+
+GET : http://localhost:8081/api/admin/users
+
+PUT: http://localhost:8081/api/admin/kyc/approve/1
+
+PUT: http://localhost:8081/api/admin/kyc/reject/1
