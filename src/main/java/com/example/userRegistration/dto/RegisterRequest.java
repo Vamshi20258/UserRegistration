@@ -1,22 +1,22 @@
 package com.example.userRegistration.dto;
 
 import com.example.userRegistration.entity.enums.UserType;
+import com.example.userRegistration.entity.enums.VehicleType;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
 @Data
 public class RegisterRequest {
-
-    @NotBlank
+    @NotNull
     private String name;
-
-    @NotBlank
+    @NotNull
     private String email;
-
-    @NotBlank
+    @NotNull
     private String phone;
-
     @NotNull
     private UserType userType;
+
+    private VehicleType vehicleType;
+
 }

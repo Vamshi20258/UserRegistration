@@ -1,32 +1,215 @@
-POST : http://localhost:8081/api/auth/register
+
+POST
+
+```
+http://localhost:8081/api/auth/register
+```
+```json
 {
-"name":"Vamshi",
-"email":"vamshi@gmail.com",
-"phone":"9876543210",
+"name":"Ravi",
+"email":"ravi@gmail.com",
+"phone":"9000000001",
 "userType":"CONSUMER"
 }
+```
+Consumers **do not require KYC**.
+
+---
 
 {
 "name":"Driver1",
-"email":"driver@gmail.com",
-"phone":"9999999999",
-"userType":"DRIVER"
+"email":"driver1@gmail.com",
+"phone":"9000000002",
+"userType":"DRIVER",
+"vehicleType":"CAR"
 }
-GET: http://localhost:8081/api/auth/check-user?email=vamshi@gmail.com
+```
 
-POST : http://localhost:8081/api/kyc/submit
 
+Driver registration will return:
+
+```
+kycCompleted = false
+```
+
+---
+
+# 🪪 4. Submit Driver KYC
+
+### POST
+
+```
+http://localhost:8081/api/kyc/submit
+```
+
+### Body
+
+```json
 {
-"userId":1,
+"userId":2,
 "aadhaar":"123456789012",
 "pan":"ABCDE1234F",
 "licenseNumber":"DL12345678"
 }
+```
 
-GET: http://localhost:8081/api/kyc/status/1
+### Response
 
-GET : http://localhost:8081/api/admin/users
+```json
+{
+"success": true,
+"message": "Driver KYC submitted",
+"data": {
+"status":"PENDING"
+}
+}
+```
 
-PUT: http://localhost:8081/api/admin/kyc/approve/1
+---
 
-PUT: http://localhost:8081/api/admin/kyc/reject/1
+# 🔍 5. Check KYC Status
+
+### GET
+
+```
+http://localhost:8081/api/kyc/status/{userId}
+```
+
+Example
+
+```
+http://localhost:8081/api/kyc/status/2
+```
+
+---
+
+# 👑 ADMIN APIs
+
+These APIs require **ADMIN role** in Keycloak.
+
+---
+
+# 📊 6. Get All Users
+
+### GET
+
+```
+http://localhost:8081/api/admin/users
+```
+
+---
+
+# 🚗 7. Get Approved Drivers
+
+### GET
+
+```
+http://localhost:8081/api/admin/drivers/approved
+```
+
+---
+
+# ⏳ 8. Get Pending Drivers
+
+### GET
+
+```
+http://localhost:8081/api/admin/drivers/pending
+```
+
+---
+
+# ❌ 9. Get Rejected Drivers
+
+### GET
+
+```
+http://localhost:8081/api/admin/drivers/rejected
+```
+
+---
+
+# 👥 10. Get Consumers
+
+### GET
+
+```
+http://localhost:8081/api/admin/consumers/approved
+```
+
+---
+
+# ✔️ 11. Approve Driver KYC
+
+### PUT
+
+```
+http://localhost:8081/api/admin/kyc/approve/{kycId}
+```
+
+Example
+
+```
+http://localhost:8081/api/admin/kyc/approve/1
+```
+
+---
+
+# ❌ 12. Reject Driver KYC
+
+### PUT
+
+```
+http://localhost:8081/api/admin/kyc/reject/{kycId}
+```
+
+Example
+
+```
+http://localhost:8081/api/admin/kyc/reject/1
+```
+
+---
+
+# 🗄️ Database Constraints
+
+The system prevents duplicate entries for:
+
+- Email
+- Phone Number
+- Aadhaar Number
+- PAN Number
+- Driving License Number
+
+---
+
+# 📊 System Flow
+
+```
+User Login (Keycloak)
+        ↓
+JWT Token Generated
+        ↓
+Register User
+        ↓
+Consumer → Directly Approved
+Driver → Submit KYC
+        ↓
+Admin Reviews KYC
+        ↓
+Approve / Reject
+```
+
+---
+
+# 🏗 Tech Stack
+
+- Java 21
+- Spring Boot 3
+- Spring Security
+- OAuth2 Resource Server
+- Keycloak
+- PostgreSQL
+- Hibernate / JPA
+- Lombok
+

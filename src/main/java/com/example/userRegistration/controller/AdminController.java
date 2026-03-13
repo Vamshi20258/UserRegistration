@@ -6,6 +6,7 @@ import com.example.userRegistration.dto.ApiResponse;
 import com.example.userRegistration.entity.Kyc;
 import com.example.userRegistration.entity.User;
 import com.example.userRegistration.entity.enums.KycStatus;
+import com.example.userRegistration.entity.enums.UserType;
 import com.example.userRegistration.repository.KycRepository;
 import com.example.userRegistration.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -58,5 +59,28 @@ public class AdminController {
         kycRepository.save(kyc);
 
         return new ApiResponse<>(true,"KYC Rejected",kyc);
+    }
+    @GetMapping("/drivers/approved")
+    public List<Kyc> approvedDrivers(){
+
+        return kycRepository.findByStatus(KycStatus.APPROVED);
+
+    }
+    @GetMapping("/drivers/pending")
+    public List<Kyc> pendingDrivers(){
+
+        return kycRepository.findByStatus(KycStatus.PENDING);
+
+    }
+    @GetMapping("/drivers/rejected")
+    public List<Kyc> rejectedDrivers(){
+
+        return kycRepository.findByStatus(KycStatus.REJECTED);
+
+    }@GetMapping("/consumers/approved")
+    public List<User> approvedConsumers(){
+
+        return userRepository.findByUserType(UserType.CONSUMER);
+
     }
 }

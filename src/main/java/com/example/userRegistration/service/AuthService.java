@@ -3,6 +3,7 @@ package com.example.userRegistration.service;
 import com.example.userRegistration.dto.ApiResponse;
 import com.example.userRegistration.dto.RegisterRequest;
 import com.example.userRegistration.entity.User;
+import com.example.userRegistration.entity.enums.UserType;
 import com.example.userRegistration.exception.ResourceNotFoundException;
 import com.example.userRegistration.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -18,7 +19,11 @@ public class AuthService {
     public ApiResponse<User> register(RegisterRequest request) throws BadRequestException {
 
         if(userRepository.findByEmail(request.getEmail()).isPresent()){
-            throw new BadRequestException("User already exists");
+            throw new BadRequestException("Email already exists");
+        }
+
+        if(userRepository.findByPhone(request.getPhone()).isPresent()){
+            throw new BadRequestException("Phone number already exists");
         }
 
         User user = new User();
@@ -27,11 +32,25 @@ public class AuthService {
         user.setEmail(request.getEmail());
         user.setPhone(request.getPhone());
         user.setUserType(request.getUserType());
-        user.setKycCompleted(false);
+
+        if(request.getUserType() == UserType.DRIVER){
+
+            if(request.getVehicleType() == null){
+                throw new BadRequestException("Vehicle type required for driver");
+            }
+
+            user.setVehicleType(request.getVehicleType());
+            user.setKycCompleted(false);
+        }
+        else{
+
+            user.setVehicleType(null);
+            user.setKycCompleted(true);
+        }
 
         userRepository.save(user);
 
-        return new ApiResponse<>(true,"User Registered Successfully",user);
+        return new ApiResponse<>(true,"User registered",user);
     }
 
     public ApiResponse<String> checkUser(String email){

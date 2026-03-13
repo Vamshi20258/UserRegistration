@@ -5,6 +5,8 @@ import com.example.userRegistration.dto.KycRequest;
 import com.example.userRegistration.entity.Kyc;
 import com.example.userRegistration.entity.User;
 import com.example.userRegistration.entity.enums.KycStatus;
+import com.example.userRegistration.entity.enums.UserType;
+import com.example.userRegistration.exception.BadRequestException;
 import com.example.userRegistration.exception.ResourceNotFoundException;
 import com.example.userRegistration.repository.KycRepository;
 import com.example.userRegistration.repository.UserRepository;
@@ -20,10 +22,14 @@ public class KycService {
 
     public ApiResponse<Kyc> submitKyc(KycRequest request){
 
-        User user=userRepository.findById(request.getUserId())
+        User user = userRepository.findById(request.getUserId())
                 .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
-        Kyc kyc=new Kyc();
+        if(user.getUserType() == UserType.CONSUMER){
+            throw new BadRequestException("Consumers do not require KYC");
+        }
+
+        Kyc kyc = new Kyc();
 
         kyc.setUserId(request.getUserId());
         kyc.setAadhaar(request.getAadhaar());
@@ -36,8 +42,7 @@ public class KycService {
         user.setKycCompleted(true);
         userRepository.save(user);
 
-        return new ApiResponse<>(true,"KYC submitted successfully",kyc);
-
+        return new ApiResponse<>(true,"Driver KYC submitted",kyc);
     }
     public ApiResponse<Kyc> getKycStatus(Long userId){
 

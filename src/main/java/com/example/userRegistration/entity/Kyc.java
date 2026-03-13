@@ -5,9 +5,13 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDateTime;
-
 @Entity
-@Table(name="kyc")
+@Table(name="kyc",
+        uniqueConstraints = {
+                @UniqueConstraint(columnNames = "aadhaar"),
+                @UniqueConstraint(columnNames = "pan"),
+                @UniqueConstraint(columnNames = "licenseNumber")
+        })
 @Data
 public class Kyc {
 
@@ -25,7 +29,5 @@ public class Kyc {
 
     @Enumerated(EnumType.STRING)
     private KycStatus status;
-
-    private LocalDateTime createdAt = LocalDateTime.now();
 
 }

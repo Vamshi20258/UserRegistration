@@ -1,13 +1,18 @@
 package com.example.userRegistration.entity;
 
 import com.example.userRegistration.entity.enums.UserType;
+import com.example.userRegistration.entity.enums.VehicleType;
 import jakarta.persistence.*;
 import lombok.Data;
 
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name="users")
+@Table(name="users",
+        uniqueConstraints = {
+                @UniqueConstraint(columnNames = "email"),
+                @UniqueConstraint(columnNames = "phone")
+        })
 @Data
 public class User {
 
@@ -17,13 +22,15 @@ public class User {
 
     private String name;
 
-    @Column(unique = true)
     private String email;
 
     private String phone;
 
     @Enumerated(EnumType.STRING)
     private UserType userType;
+
+    @Enumerated(EnumType.STRING)
+    private VehicleType vehicleType;
 
     private boolean kycCompleted;
 
